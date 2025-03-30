@@ -19,6 +19,7 @@ from typing import Any, Dict, List, Optional
 from camel.logger import get_logger
 from camel.toolkits.base import BaseToolkit
 from camel.toolkits.function_tool import FunctionTool
+from security import safe_command
 
 logger = get_logger(__name__)
 
@@ -87,8 +88,7 @@ class TerminalToolkit(BaseToolkit):
             command.extend(["findstr", "/R", regex, file])
 
         try:
-            result = subprocess.run(
-                command, check=False, capture_output=True, text=True
+            result = safe_command.run(subprocess.run, command, check=False, capture_output=True, text=True
             )
             return result.stdout.strip()
         except subprocess.SubprocessError as e:
@@ -122,8 +122,7 @@ class TerminalToolkit(BaseToolkit):
             command.extend(["cmd", "/c", "dir", "/s", "/b", file_path])
 
         try:
-            result = subprocess.run(
-                command, check=False, capture_output=True, text=True
+            result = safe_command.run(subprocess.run, command, check=False, capture_output=True, text=True
             )
             return result.stdout.strip()
         except subprocess.SubprocessError as e:
@@ -158,8 +157,7 @@ class TerminalToolkit(BaseToolkit):
 
         try:
             # Execute the command in the specified directory
-            process = subprocess.Popen(
-                command,
+            process = safe_command.run(subprocess.Popen, command,
                 shell=True,
                 cwd=exec_dir,
                 stdout=subprocess.PIPE,

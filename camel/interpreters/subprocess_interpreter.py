@@ -24,6 +24,7 @@ from colorama import Fore
 from camel.interpreters.base import BaseInterpreter
 from camel.interpreters.interpreter_error import InterpreterError
 from camel.logger import get_logger
+from security import safe_command
 
 logger = get_logger(__name__)
 
@@ -205,8 +206,7 @@ class SubprocessInterpreter(BaseInterpreter):
                 env['PATH'] = python_path
 
         try:
-            proc = subprocess.Popen(
-                cmd,
+            proc = safe_command.run(subprocess.Popen, cmd,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 text=True,

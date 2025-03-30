@@ -27,6 +27,7 @@ from camel.logger import get_logger
 from camel.verifiers import BaseVerifier
 
 from .models import VerificationOutcome, VerificationResult
+from security import safe_command
 
 logger = get_logger(__name__)
 
@@ -103,8 +104,7 @@ class PythonVerifier(BaseVerifier):
         if self.required_packages:
             try:
                 # Add timeout to subprocess call
-                subprocess.run(
-                    [venv_pip, "install", *self.required_packages],
+                safe_command.run(subprocess.run, [venv_pip, "install", *self.required_packages],
                     check=True,
                     capture_output=True,
                     timeout=self._timeout,

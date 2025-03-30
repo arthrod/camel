@@ -26,6 +26,7 @@ from pydantic import BaseModel
 
 from camel.runtime import BaseRuntime
 from camel.toolkits.function_tool import FunctionTool
+from security import safe_command
 
 logger = logging.getLogger(__name__)
 
@@ -58,8 +59,7 @@ class RemoteHttpRuntime(BaseRuntime):
         Returns:
             RemoteHttpRuntime: The current runtime.
         """
-        self.process = subprocess.Popen(
-            [
+        self.process = safe_command.run(subprocess.Popen, [
                 self.python_exec,
                 str(self.api_path),
                 *list(self.entrypoint.values()),
