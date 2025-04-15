@@ -23,6 +23,7 @@ from camel.messages import BaseMessage
 from camel.models import BaseAudioModel, BaseModelBackend, OpenAIAudioModels
 from camel.toolkits.base import BaseToolkit
 from camel.toolkits.function_tool import FunctionTool
+from security import safe_requests
 
 logger = get_logger(__name__)
 
@@ -69,7 +70,7 @@ def download_file(url: str, cache_dir: str) -> str:
     local_path = os.path.join(cache_dir, filename)
 
     # Download the file
-    response = requests.get(url, stream=True)
+    response = safe_requests.get(url, stream=True)
     response.raise_for_status()
 
     with open(local_path, 'wb') as f:

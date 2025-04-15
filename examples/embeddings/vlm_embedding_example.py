@@ -12,10 +12,10 @@
 # limitations under the License.
 # ========= Copyright 2023-2024 @ CAMEL-AI.org. All Rights Reserved. =========
 
-import requests
 from PIL import Image
 
 from camel.embeddings import VisionLanguageEmbedding
+from security import safe_requests
 
 # Set the VLM instance
 VLM_instance = VisionLanguageEmbedding(
@@ -24,7 +24,7 @@ VLM_instance = VisionLanguageEmbedding(
 
 # Set example image to embed
 url = "http://images.cocodataset.org/val2017/000000039769.jpg"
-image_example = Image.open(requests.get(url, stream=True).raw)
+image_example = Image.open(safe_requests.get(url, stream=True).raw)
 
 # Embed the image
 image_embeddings = VLM_instance.embed_list([image_example])

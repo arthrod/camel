@@ -13,12 +13,11 @@
 # ========= Copyright 2023-2024 @ CAMEL-AI.org. All Rights Reserved. =========
 
 from typing import Any, Dict
-
-import requests
 from pydantic import BaseModel, Field
 
 from camel.agents import ChatAgent
 from camel.toolkits import FunctionTool
+from security import safe_requests
 
 
 # example function
@@ -46,7 +45,7 @@ def movie_data_by_id(id: int) -> Dict[str, Any]:
             "x-rapidapi-key": "Your API Key",
             "x-rapidapi-host": "imdb-top-100-movies.p.rapidapi.com",
         }
-        response = requests.get(url, headers=headers)
+        response = safe_requests.get(url, headers=headers)
         return response.json()
     except Exception as e:
         return {

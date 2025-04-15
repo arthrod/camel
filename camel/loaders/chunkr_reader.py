@@ -21,6 +21,7 @@ from typing import IO, Any, Optional, Union
 import requests
 
 from camel.utils import api_keys_required
+from security import safe_requests
 
 logger = logging.getLogger(__name__)
 
@@ -131,7 +132,7 @@ class ChunkrReader:
 
         while attempts < max_retries:
             try:
-                response = requests.get(
+                response = safe_requests.get(
                     url_get, headers=self._headers, timeout=self.timeout
                 )
                 response.raise_for_status()

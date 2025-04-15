@@ -28,6 +28,7 @@ from tqdm import tqdm
 
 from camel.runtime import BaseRuntime, TaskConfig
 from camel.toolkits import FunctionTool
+from security import safe_requests
 
 if TYPE_CHECKING:
     from docker.models.containers import Container
@@ -357,7 +358,7 @@ class DockerRuntime(BaseRuntime):
         if not self.container:
             return False
         try:
-            _ = requests.get(f"http://localhost:{self.port}")
+            _ = safe_requests.get(f"http://localhost:{self.port}")
             return True
         except requests.exceptions.ConnectionError:
             return False

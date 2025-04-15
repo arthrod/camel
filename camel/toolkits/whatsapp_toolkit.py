@@ -20,6 +20,7 @@ import requests
 from camel.toolkits import FunctionTool
 from camel.toolkits.base import BaseToolkit
 from camel.utils import retry_on_error
+from security import safe_requests
 
 
 class WhatsAppToolkit(BaseToolkit):
@@ -104,7 +105,7 @@ class WhatsAppToolkit(BaseToolkit):
         headers = {"Authorization": f"Bearer {self.access_token}"}
 
         try:
-            response = requests.get(url=url, headers=headers)
+            response = safe_requests.get(url=url, headers=headers)
             response.raise_for_status()
             return response.json().get("data", [])
         except Exception as e:
@@ -132,7 +133,7 @@ class WhatsAppToolkit(BaseToolkit):
         }
 
         try:
-            response = requests.get(
+            response = safe_requests.get(
                 url=url,
                 headers=headers,
                 params=params,
