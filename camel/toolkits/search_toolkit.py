@@ -12,7 +12,6 @@
 # limitations under the License.
 # ========= Copyright 2023-2024 @ CAMEL-AI.org. All Rights Reserved. =========
 import os
-import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Literal, Optional, TypeAlias, Union
 
 import requests
@@ -20,6 +19,7 @@ import requests
 from camel.toolkits.base import BaseToolkit
 from camel.toolkits.function_tool import FunctionTool
 from camel.utils import api_keys_required, dependencies_required
+import defusedxml.ElementTree
 
 
 class SearchToolkit(BaseToolkit):
@@ -628,7 +628,7 @@ class SearchToolkit(BaseToolkit):
 
         # Send the request
         response = requests.get(url, params=params)
-        root = ET.fromstring(response.text)
+        root = defusedxml.ElementTree.fromstring(response.text)
 
         # Extracting step-by-step steps, including 'SBSStep' and 'SBSHintStep'
         steps = []
