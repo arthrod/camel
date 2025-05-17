@@ -80,7 +80,7 @@ class WhatsAppToolkit(BaseToolkit):
         }
 
         try:
-            response = requests.post(url=url, headers=headers, json=data)
+            response = requests.post(url=url, headers=headers, json=data, timeout=60)
             response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:
@@ -104,7 +104,7 @@ class WhatsAppToolkit(BaseToolkit):
         headers = {"Authorization": f"Bearer {self.access_token}"}
 
         try:
-            response = requests.get(url=url, headers=headers)
+            response = requests.get(url=url, headers=headers, timeout=60)
             response.raise_for_status()
             return response.json().get("data", [])
         except Exception as e:
@@ -136,7 +136,7 @@ class WhatsAppToolkit(BaseToolkit):
                 url=url,
                 headers=headers,
                 params=params,
-            )
+            timeout=60)
             response.raise_for_status()
             return response.json()
         except Exception as e:

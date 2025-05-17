@@ -46,7 +46,7 @@ def movie_data_by_id(id: int) -> Dict[str, Any]:
             "x-rapidapi-key": "Your API Key",
             "x-rapidapi-host": "imdb-top-100-movies.p.rapidapi.com",
         }
-        response = requests.get(url, headers=headers)
+        response = requests.get(url, headers=headers, timeout=60)
         return response.json()
     except Exception as e:
         return {

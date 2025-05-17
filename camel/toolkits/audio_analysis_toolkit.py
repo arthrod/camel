@@ -53,7 +53,7 @@ def download_file(url: str, cache_dir: str) -> str:
 
         # Try to get the file extension from the content type
         try:
-            response = requests.head(url)
+            response = requests.head(url, timeout=60)
             content_type = response.headers.get('Content-Type', '')
             if 'audio/wav' in content_type:
                 file_ext = '.wav'
@@ -69,7 +69,7 @@ def download_file(url: str, cache_dir: str) -> str:
     local_path = os.path.join(cache_dir, filename)
 
     # Download the file
-    response = requests.get(url, stream=True)
+    response = requests.get(url, stream=True, timeout=60)
     response.raise_for_status()
 
     with open(local_path, 'wb') as f:

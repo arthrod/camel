@@ -121,7 +121,7 @@ class RemoteHttpRuntime(BaseRuntime):
                         kwargs=kwargs,
                         redirect_stdout=redirect_stdout,
                     ),
-                )
+                timeout=60)
                 if resp.status_code != 200:
                     logger.error(
                         f"""ailed to execute function: 
@@ -153,7 +153,7 @@ class RemoteHttpRuntime(BaseRuntime):
             bool: Whether the API Server is running.
         """
         try:
-            _ = requests.get(f"http://{self.host}:{self.port}")
+            _ = requests.get(f"http://{self.host}:{self.port}", timeout=60)
             return True
         except requests.exceptions.ConnectionError:
             return False

@@ -344,7 +344,7 @@ class OpenAPIToolkit:
                             headers=headers,
                             cookies=cookies,
                             json=request_body,
-                        )
+                        timeout=60)
                     else:
                         raise ValueError(
                             f"Unsupported content type: {content_type}"
@@ -357,7 +357,7 @@ class OpenAPIToolkit:
                         params=params,
                         headers=headers,
                         cookies=cookies,
-                    )
+                    timeout=60)
 
                 try:
                     return response.json()

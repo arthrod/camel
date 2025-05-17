@@ -373,7 +373,7 @@ class SearchToolkit(BaseToolkit):
             "summary": summary,
         }
 
-        response = requests.get(url, headers=headers, params=params)
+        response = requests.get(url, headers=headers, params=params, timeout=60)
         data = response.json()["web"]
         return data
 
@@ -441,7 +441,7 @@ class SearchToolkit(BaseToolkit):
         # Fetch the results given the URL
         try:
             # Make the get
-            result = requests.get(url)
+            result = requests.get(url, timeout=60)
             data = result.json()
 
             # Get the result items
@@ -627,7 +627,7 @@ class SearchToolkit(BaseToolkit):
         }
 
         # Send the request
-        response = requests.get(url, params=params)
+        response = requests.get(url, params=params, timeout=60)
         root = ET.fromstring(response.text)
 
         # Extracting step-by-step steps, including 'SBSStep' and 'SBSHintStep'
@@ -755,7 +755,7 @@ class SearchToolkit(BaseToolkit):
             ensure_ascii=False,
         )
         try:
-            response = requests.post(url, headers=headers, data=payload)
+            response = requests.post(url, headers=headers, data=payload, timeout=60)
             if response.status_code != 200:
                 return {
                     "error": (
@@ -795,7 +795,7 @@ class SearchToolkit(BaseToolkit):
             }
             params = {"wd": query, "rn": str(max_results)}
 
-            response = requests.get(url, headers=headers, params=params)
+            response = requests.get(url, headers=headers, params=params, timeout=60)
             response.encoding = "utf-8"
 
             soup = BeautifulSoup(response.text, "html.parser")

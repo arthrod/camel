@@ -117,7 +117,7 @@ def create_tweet(
         payload["quote_tweet_id"] = str(quote_tweet_id)
 
     # Making the request
-    response = requests.post(url, auth=auth, json=payload)
+    response = requests.post(url, auth=auth, json=payload, timeout=60)
 
     if response.status_code != HTTPStatus.CREATED:
         error_type = _handle_http_error(response)
@@ -167,7 +167,7 @@ def delete_tweet(tweet_id: str) -> str:
         os.getenv("TWITTER_ACCESS_TOKEN_SECRET"),
     )
     url = f"https://api.x.com/2/tweets/{tweet_id}"
-    response = requests.delete(url, auth=auth)
+    response = requests.delete(url, auth=auth, timeout=60)
 
     if response.status_code != HTTPStatus.OK:
         error_type = _handle_http_error(response)
@@ -297,7 +297,7 @@ def _get_user_info(username: Optional[str] = None) -> str:
         "user.fields": ",".join(user_fields),
     }
 
-    response = requests.get(url, auth=oauth, params=params)
+    response = requests.get(url, auth=oauth, params=params, timeout=60)
 
     if response.status_code != HTTPStatus.OK:
         error_type = _handle_http_error(response)

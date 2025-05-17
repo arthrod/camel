@@ -58,7 +58,7 @@ camel_agent = ChatAgent(system_message=sys_msg, model=model)
 
 # URL of the image
 url = "https://raw.githubusercontent.com/camel-ai/camel/master/misc/logo_light.png"
-response = requests.get(url)
+response = requests.get(url, timeout=60)
 img = Image.open(BytesIO(response.content))
 
 user_msg = BaseMessage.make_user_message(

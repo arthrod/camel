@@ -174,7 +174,7 @@ class SearxNGToolkit(BaseToolkit):
                 f"{self.searxng_host}/search",
                 params=params,  # type: ignore[arg-type]
                 headers={"User-Agent": "camel-ai/searxng-toolkit"},
-            )
+            timeout=60)
             response.raise_for_status()
             results = response.json().get("results", [])
 

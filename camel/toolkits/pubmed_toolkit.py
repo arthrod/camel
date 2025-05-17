@@ -254,8 +254,8 @@ class PubMedToolkit(BaseToolkit):
 
         try:
             response = requests.get(
-                f"{self.BASE_URL}/efetch.fcgi", params=params
-            )
+                f"{self.BASE_URL}/efetch.fcgi", params=params, 
+            timeout=60)
             response.raise_for_status()
             return response.text.strip()
         except requests.exceptions.RequestException as e:

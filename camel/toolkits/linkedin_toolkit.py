@@ -78,7 +78,7 @@ class LinkedInToolkit(BaseToolkit):
             url,
             headers=headers,
             data=json.dumps(post_data, ensure_ascii=False),
-        )
+        timeout=60)
         if response.status_code == 201:
             post_response = response.json()
             post_id = post_response.get('id', None)  # Get the ID of the post
@@ -128,7 +128,7 @@ class LinkedInToolkit(BaseToolkit):
         response = requests.delete(
             f"https://api.linkedin.com/v2/ugcPosts/{post_id}",
             headers=headers,
-        )
+        timeout=60)
 
         if response.status_code != HTTPStatus.NO_CONTENT:
             error_type = handle_http_error(response)
@@ -169,7 +169,7 @@ class LinkedInToolkit(BaseToolkit):
         response = requests.get(
             "https://api.linkedin.com/v2/userinfo",
             headers=headers,
-        )
+        timeout=60)
 
         if response.status_code != HTTPStatus.OK:
             raise Exception(

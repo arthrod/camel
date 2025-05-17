@@ -91,7 +91,7 @@ class JinaURLReader:
 
         full_url = f"{JINA_ENDPOINT}{url}"
         try:
-            resp = requests.get(full_url, headers=self._headers)
+            resp = requests.get(full_url, headers=self._headers, timeout=60)
             resp.raise_for_status()
         except Exception as e:
             raise ValueError(f"Failed to read content from {url}: {e}") from e

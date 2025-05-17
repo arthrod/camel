@@ -62,7 +62,7 @@ class ZapierToolkit(BaseToolkit):
             f"{self.base_url}exposed/",
             params={'api_key': self.api_key},
             headers=headers,
-        )
+        timeout=60)
         response.raise_for_status()
         return response.json()
 
@@ -99,7 +99,7 @@ class ZapierToolkit(BaseToolkit):
                 params={'api_key': self.api_key},
                 headers=headers,
                 json=data,
-            )
+            timeout=60)
             response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:
@@ -140,7 +140,7 @@ class ZapierToolkit(BaseToolkit):
                 params={'api_key': self.api_key},
                 headers=headers,
                 json=data,
-            )
+            timeout=60)
             response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:
@@ -167,7 +167,7 @@ class ZapierToolkit(BaseToolkit):
                 f"{self.base_url}execution-log/{execution_id}/",
                 params={'api_key': self.api_key},
                 headers=headers,
-            )
+            timeout=60)
             response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:

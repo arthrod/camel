@@ -292,7 +292,7 @@ class DockerRuntime(BaseRuntime):
                         kwargs=kwargs,
                         redirect_stdout=redirect_stdout,
                     ),
-                )
+                timeout=60)
                 if resp.status_code != 200:
                     logger.error(
                         f"""ailed to execute function: 
@@ -357,7 +357,7 @@ class DockerRuntime(BaseRuntime):
         if not self.container:
             return False
         try:
-            _ = requests.get(f"http://localhost:{self.port}")
+            _ = requests.get(f"http://localhost:{self.port}", timeout=60)
             return True
         except requests.exceptions.ConnectionError:
             return False

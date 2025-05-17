@@ -103,7 +103,7 @@ class MinerU:
                 endpoint,
                 headers=self._headers,
                 json=payload,
-            )
+            timeout=60)
             response.raise_for_status()
             return response.json()["data"]
         except Exception as e:
@@ -131,7 +131,7 @@ class MinerU:
                 endpoint,
                 headers=self._headers,
                 json=payload,
-            )
+            timeout=60)
             response.raise_for_status()
             return response.json()["data"]["batch_id"]
         except Exception as e:
@@ -149,7 +149,7 @@ class MinerU:
         endpoint = f"{self._api_url}/extract/task/{task_id}"
 
         try:
-            response = requests.get(endpoint, headers=self._headers)
+            response = requests.get(endpoint, headers=self._headers, timeout=60)
             response.raise_for_status()
             return response.json()["data"]
         except Exception as e:
@@ -167,7 +167,7 @@ class MinerU:
         endpoint = f"{self._api_url}/extract-results/batch/{batch_id}"
 
         try:
-            response = requests.get(endpoint, headers=self._headers)
+            response = requests.get(endpoint, headers=self._headers, timeout=60)
             response.raise_for_status()
             return response.json()["data"]
         except Exception as e:

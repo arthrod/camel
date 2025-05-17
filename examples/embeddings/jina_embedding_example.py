@@ -75,7 +75,7 @@ text_embeddings = jina_clip_embed.embed_list(
 
 # Set example image to embed
 url = "http://images.cocodataset.org/val2017/000000039769.jpg"
-image_example = Image.open(requests.get(url, stream=True).raw)
+image_example = Image.open(requests.get(url, stream=True, timeout=60).raw)
 
 # Embed the image
 image_embeddings = jina_clip_embed.embed_list([image_example])

@@ -65,7 +65,7 @@ class SemanticScholarToolkit(BaseToolkit):
         url = f"{self.base_url}/paper/search"
         query_params = {"query": paper_title, "fields": ",".join(fields)}
         try:
-            response = requests.get(url, params=query_params)
+            response = requests.get(url, params=query_params, timeout=60)
             response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:
@@ -113,7 +113,7 @@ class SemanticScholarToolkit(BaseToolkit):
         url = f"{self.base_url}/paper/{paper_id}"
         query_params = {"fields": ",".join(fields)}
         try:
-            response = requests.get(url, params=query_params)
+            response = requests.get(url, params=query_params, timeout=60)
             response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:
@@ -172,7 +172,7 @@ class SemanticScholarToolkit(BaseToolkit):
             "year": year,
         }
         try:
-            response = requests.get(url, params=query_params)
+            response = requests.get(url, params=query_params, timeout=60)
             response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:
@@ -233,7 +233,7 @@ class SemanticScholarToolkit(BaseToolkit):
             "negative_paper_ids": negative_paper_ids,
         }
         try:
-            response = requests.post(url, params=query_params, json=data)
+            response = requests.post(url, params=query_params, json=data, timeout=60)
             response.raise_for_status()
             papers = response.json()
             if save_to_file:
@@ -277,7 +277,7 @@ class SemanticScholarToolkit(BaseToolkit):
         query_params = {"fields": ",".join(fields)}
         data = {"ids": ids}
         try:
-            response = requests.post(url, params=query_params, json=data)
+            response = requests.post(url, params=query_params, json=data, timeout=60)
             response.raise_for_status()
             response_data = response.json()
             if save_to_file:

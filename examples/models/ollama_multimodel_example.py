@@ -31,7 +31,7 @@ agent = ChatAgent(system_message="""You are a assistant""", model=model)
 
 # URL of the image
 url = "https://raw.githubusercontent.com/zjrwtx/testimages/refs/heads/main/01.jpg"
-response = requests.get(url)
+response = requests.get(url, timeout=60)
 image = Image.open(BytesIO(response.content))
 
 context = "what's in the image?"

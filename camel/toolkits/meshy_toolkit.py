@@ -71,7 +71,7 @@ class MeshyToolkit(BaseToolkit):
             "https://api.meshy.ai/v2/text-to-3d",
             headers=headers,
             json=payload,
-        )
+        timeout=60)
         response.raise_for_status()
         return response.json()
 
@@ -91,7 +91,7 @@ class MeshyToolkit(BaseToolkit):
             "https://api.meshy.ai/v2/text-to-3d",
             headers=headers,
             json=payload,
-        )
+        timeout=60)
         response.raise_for_status()
         return response.json()
 
@@ -110,7 +110,7 @@ class MeshyToolkit(BaseToolkit):
         response = requests.get(
             f"https://api.meshy.ai/v2/text-to-3d/{task_id}",
             headers=headers,
-        )
+        timeout=60)
         response.raise_for_status()
         return response.json()
 
