@@ -13,7 +13,6 @@
 # ========= Copyright 2023-2024 @ CAMEL-AI.org. All Rights Reserved. =========
 
 import asyncio
-import random
 from datetime import datetime
 from typing import Iterable, List, Optional, cast
 
@@ -28,6 +27,7 @@ from camel.verifiers import BaseVerifier
 from .base_generator import BaseGenerator
 from .models import DataPoint
 from .static_dataset import StaticDataset
+import secrets
 
 logger = get_logger(__name__)
 
@@ -349,14 +349,12 @@ class SelfInstructGenerator(BaseGenerator):
         while len(valid_data_points) < n and retries < max_retries:
             try:
                 human_dps_list = list(cast(List[DataPoint], self.seed_dataset))
-                support_human_dps = random.sample(
-                    human_dps_list,
+                support_human_dps = secrets.SystemRandom().sample(human_dps_list,
                     min(human_sample_count, len(human_dps_list)),
                 )
 
                 machine_dps_list = list(self.machine_instructions)
-                support_machine_dps = random.sample(
-                    machine_dps_list,
+                support_machine_dps = secrets.SystemRandom().sample(machine_dps_list,
                     min(machine_sample_count, len(machine_dps_list)),
                 )
                 question = self.generate_new_instruction(

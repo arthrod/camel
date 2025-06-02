@@ -12,7 +12,6 @@
 # limitations under the License.
 # ========= Copyright 2023-2024 @ CAMEL-AI.org. All Rights Reserved. =========
 import json
-import random
 from pathlib import Path
 from typing import (
     Any,
@@ -30,6 +29,7 @@ from torch.utils.data import Dataset
 from camel.logger import get_logger
 
 from .models import DataPoint
+import secrets
 
 logger = get_logger(__name__)
 
@@ -84,7 +84,7 @@ class StaticDataset(Dataset):
         self._metadata = {
             **kwargs,
         }
-        self._rng = random.Random(seed)
+        self._rng = secrets.SystemRandom().Random(seed)
         self._strict = strict
 
         self.data: List[DataPoint] = self._init_data(data)

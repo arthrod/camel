@@ -12,11 +12,11 @@
 # limitations under the License.
 # ========= Copyright 2023-2024 @ CAMEL-AI.org. All Rights Reserved. =========
 
-import random
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from camel.agents.multi_hop_generator_agent import MultiHopGeneratorAgent
+import secrets
 
 
 class ProcessorConfig(BaseModel):
@@ -41,7 +41,7 @@ class ProcessorConfig(BaseModel):
     )
 
     seed: int = Field(  # Generate a random seed for reproducibility
-        default_factory=lambda: random.randint(0, 1000),
+        default_factory=lambda: secrets.SystemRandom().randint(0, 1000),
         description="Random seed for reproducibility",
     )
 

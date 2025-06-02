@@ -14,7 +14,6 @@
 
 import json
 import os
-import random
 import time
 from typing import Any, Dict, List, Optional
 
@@ -26,6 +25,7 @@ from camel.logger import get_logger
 from .filter import RougeSimilarityFilter
 from .filter.instruction_filter import InstructionFilter
 from .templates import SelfInstructTemplates
+import secrets
 
 logger = get_logger(__name__)
 
@@ -120,8 +120,7 @@ class SelfInstructPipeline:
         Returns:
             List[dict]: A list of sampled human tasks.
         """
-        return random.sample(
-            self.human_tasks, min(count, len(self.human_tasks))
+        return secrets.SystemRandom().sample(self.human_tasks, min(count, len(self.human_tasks))
         )
 
     def sample_machine_tasks(self, count: int) -> List[dict]:
@@ -143,7 +142,7 @@ class SelfInstructPipeline:
             )
             return sampled_tasks
 
-        return random.sample(self.machine_tasks, count)
+        return secrets.SystemRandom().sample(self.machine_tasks, count)
 
     def generate_machine_instruction(self) -> List:
         r"""Generate a machine instruction using the agent.

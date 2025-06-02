@@ -13,7 +13,6 @@
 # ========= Copyright 2023-2024 @ CAMEL-AI.org. All Rights Reserved. =========
 import json
 import os
-import random
 
 from camel.agents import ChatAgent
 from camel.configs.openai_config import ChatGPTConfig
@@ -25,6 +24,7 @@ from camel.types import (
     RoleType,
     TaskType,
 )
+import secrets
 
 QUERY_TYPE_LIST = ["extremely long-tail", "long-tail", "common"]
 QUERY_LENGTH_LIST = ["less than 5 words", "5 to 15 words", "at least 10 words"]
@@ -33,7 +33,7 @@ NUM_WORDS_LIST = ["50", "100", "200", "300", "400", "500"]
 DIFFICULTY_LIST = ["high school", "college", "PhD"]
 DEFAULT_LANGUAGE = "English"
 
-random.seed(42)
+secrets.SystemRandom().seed(42)
 
 
 def main() -> None:
@@ -45,11 +45,11 @@ def main() -> None:
         task_type=TaskType.GENERATE_TEXT_EMBEDDING_DATA
     )
     for i, task in enumerate(tasks):
-        query_type = random.choice(QUERY_TYPE_LIST)
-        query_length = random.choice(QUERY_LENGTH_LIST)
-        clarity = random.choice(CLARITY_LIST)
-        num_words = random.choice(NUM_WORDS_LIST)
-        difficulty = random.choice(DIFFICULTY_LIST)
+        query_type = secrets.choice(QUERY_TYPE_LIST)
+        query_length = secrets.choice(QUERY_LENGTH_LIST)
+        clarity = secrets.choice(CLARITY_LIST)
+        num_words = secrets.choice(NUM_WORDS_LIST)
+        difficulty = secrets.choice(DIFFICULTY_LIST)
         assistant_sys_msg = sys_msg_generator.from_dict(
             meta_dict=dict(
                 task=task,

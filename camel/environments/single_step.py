@@ -12,7 +12,6 @@
 # limitations under the License.
 # ========= Copyright 2023-2024 @ CAMEL-AI.org. All Rights Reserved. =========
 
-import random
 from typing import Any, Dict, List, Optional, Tuple, Union
 
 from camel.datasets import BaseGenerator, DataPoint, StaticDataset
@@ -23,6 +22,7 @@ from camel.verifiers.base import (
 )
 
 from .models import Action, Observation, StepResult
+import secrets
 
 logger = get_logger(__name__)
 
@@ -177,9 +177,9 @@ class SingleStepEnv:
             )
 
         if seed is not None:
-            rng = random.Random(seed)
+            rng = secrets.SystemRandom().Random(seed)
         else:
-            rng = random.Random()
+            rng = secrets.SystemRandom().Random()
 
         if isinstance(self.dataset, StaticDataset):
             dataset_len = len(self.dataset)

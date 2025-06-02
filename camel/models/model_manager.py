@@ -14,7 +14,6 @@
 
 import logging
 from itertools import cycle
-from random import choice
 from typing import (
     Any,
     Callable,
@@ -36,6 +35,7 @@ from camel.types import (
     UnifiedModelType,
 )
 from camel.utils import BaseTokenCounter
+import secrets
 
 logger = logging.getLogger(__name__)
 
@@ -187,7 +187,7 @@ class ModelManager:
         Returns:
              BaseModelBackend for processing incoming messages.
         """
-        return choice(self.models)
+        return secrets.choice(self.models)
 
     def run(
         self,

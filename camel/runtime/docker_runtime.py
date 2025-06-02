@@ -19,7 +19,6 @@ import tarfile
 import time
 from functools import wraps
 from pathlib import Path
-from random import randint
 from typing import TYPE_CHECKING, Any, Dict, List, Optional, Union
 
 import requests
@@ -28,6 +27,7 @@ from tqdm import tqdm
 
 from camel.runtime import BaseRuntime, TaskConfig
 from camel.toolkits import FunctionTool
+import secrets
 
 if TYPE_CHECKING:
     from docker.models.containers import Container
@@ -68,7 +68,7 @@ class DockerRuntime(BaseRuntime):
 
         self.docker_config = kwargs
         self.image = image
-        self.port = port if port > 0 else randint(10000, 20000)
+        self.port = port if port > 0 else secrets.SystemRandom().randint(10000, 20000)
         self.remove = remove
 
         if not self.client.images.list(name=self.image):

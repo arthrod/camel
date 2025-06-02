@@ -22,6 +22,7 @@ from camel.datagen.source2synth.user_data_processor_config import (
     ProcessorConfig,
 )
 from camel.logger import get_logger
+import secrets
 
 logger = get_logger(__name__)
 
@@ -49,7 +50,7 @@ class UserDataProcessor:
                 data processing. (default: :obj:`None`)
         """
         self.config = config or ProcessorConfig()
-        self.rng = random.Random(self.config.seed)
+        self.rng = secrets.SystemRandom().Random(self.config.seed)
         self.multi_hop_agent = (
             self.config.hop_generating_agent
             if self.config.use_ai_model

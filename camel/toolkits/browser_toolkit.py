@@ -16,7 +16,6 @@ import datetime
 import io
 import json
 import os
-import random
 import re
 import shutil
 import time
@@ -36,6 +35,7 @@ from typing import (
 )
 
 from PIL import Image, ImageDraw, ImageFont
+import secrets
 
 if TYPE_CHECKING:
     from camel.agents import ChatAgent
@@ -413,7 +413,7 @@ def _get_random_color(identifier: int) -> Tuple[int, int, int, int]:
     Returns:
         A tuple representing (R, G, B, A) values.
     """
-    rnd = random.Random(int(identifier))
+    rnd = secrets.SystemRandom().Random(int(identifier))
     r = rnd.randint(0, 255)
     g = rnd.randint(125, 255)
     b = rnd.randint(0, 50)

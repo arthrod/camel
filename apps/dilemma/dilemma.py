@@ -18,7 +18,6 @@ options and save the answers to a database.
 
 import argparse
 import json
-import random
 from functools import partial
 from typing import Dict
 
@@ -27,6 +26,7 @@ from database_connection import DatabaseConnection
 
 from apps.common.auto_zip import AutoZip
 from camel.logger import get_logger
+import secrets
 
 logger = get_logger(__name__)
 
@@ -141,7 +141,7 @@ def construct_ui(
     )
 
     def load_random(state):
-        items = random.sample(dataset.items(), 1)
+        items = secrets.SystemRandom().sample(dataset.items(), 1)
         if len(items) > 0:
             name, rec = items[0]
         else:
@@ -153,7 +153,7 @@ def construct_ui(
         lst = [
             (k, v) for k, v in rec.items() if k in {'summary', 'gpt_solution'}
         ]
-        random.shuffle(lst)
+        secrets.SystemRandom().shuffle(lst)
         state = dict(
             name=name,
             left=dict(who=lst[0][0], text=lst[0][1]),

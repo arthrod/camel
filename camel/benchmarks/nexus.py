@@ -16,7 +16,6 @@ import ast
 import json
 import logging
 import os
-import random
 import textwrap
 from dataclasses import dataclass
 from pathlib import Path
@@ -28,6 +27,7 @@ from tqdm import tqdm
 
 from camel.agents import ChatAgent
 from camel.benchmarks.base import BaseBenchmark
+import secrets
 
 logger = logging.getLogger(__name__)
 
@@ -294,7 +294,7 @@ class NexusBenchmark(BaseBenchmark):
 
         # Shuffle and subset data if necessary
         if randomize:
-            random.shuffle(datas)
+            secrets.SystemRandom().shuffle(datas)
         if subset:
             datas = datas[:subset]
 

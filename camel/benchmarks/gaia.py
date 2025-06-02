@@ -15,7 +15,6 @@
 import json
 import logging
 import os
-import random
 import re
 import string
 import uuid
@@ -28,6 +27,7 @@ from camel.agents import ChatAgent
 from camel.benchmarks.base import BaseBenchmark
 from camel.messages import BaseMessage
 from camel.retrievers.auto_retriever import AutoRetriever
+import secrets
 
 logger = logging.getLogger(__name__)
 
@@ -246,7 +246,7 @@ class GAIABenchmark(BaseBenchmark):
 
         # Shuffle and subset data if necessary
         if randomize:
-            random.shuffle(datas)
+            secrets.SystemRandom().shuffle(datas)
         if subset:
             datas = datas[:subset]
 

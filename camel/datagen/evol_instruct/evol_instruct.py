@@ -12,7 +12,6 @@
 # limitations under the License.
 # ========= Copyright 2023-2024 @ CAMEL-AI.org. All Rights Reserved. =========
 
-import random
 import time
 from concurrent.futures import ThreadPoolExecutor
 from math import ceil
@@ -24,6 +23,7 @@ from camel.agents import ChatAgent
 from camel.datagen.evol_instruct.scorer import BaseScorer, GeneralScorer
 from camel.datagen.evol_instruct.templates import EvolInstructTemplates
 from camel.logger import get_logger
+import secrets
 
 logger = get_logger(__name__)
 
@@ -79,13 +79,13 @@ class EvolInstructPipeline:
         if method_key.upper() in self.templates.STRATEGY:
             strategy = self.templates.STRATEGY[method_key.upper()]
             strategy_methods = strategy["methods"]
-            return random.choice(strategy_methods)
+            return secrets.choice(strategy_methods)
 
         logger.warning(
             f"Invalid evolution method: {method_key}. "
             f"Using random selection."
         )
-        return random.choice(list(self.templates.EVOL_METHODS))
+        return secrets.choice(list(self.templates.EVOL_METHODS))
 
     def _get_evolution_methods(
         self,
@@ -126,11 +126,11 @@ class EvolInstructPipeline:
                 unique_candidates.append(method_name)
 
         if len(unique_candidates) >= num_generations:
-            methods = random.sample(unique_candidates, num_generations)
+            methods = secrets.SystemRandom().sample(unique_candidates, num_generations)
         else:
             methods = unique_candidates.copy()
             while len(methods) < num_generations:
-                methods.append(random.choice(unique_candidates))
+                methods.append(secrets.choice(unique_candidates))
 
         return methods
 
@@ -160,14 +160,14 @@ class EvolInstructPipeline:
                 break
 
         if strategy_key is None:
-            strategy_key = random.choice(list(self.templates.STRATEGY.keys()))
+            strategy_key = secrets.choice(list(self.templates.STRATEGY.keys()))
 
         strategy = self.templates.STRATEGY[strategy_key]
         instruction_template = strategy["meta_instruction"]
         instruction = instruction_template.format(
             method=self.templates.EVOL_METHODS.get(
                 resolved_method,
-                random.choice(list(self.templates.EVOL_METHODS.values())),
+                secrets.choice(list(self.templates.EVOL_METHODS.values())),
             ),
             prompt=prompt,
         )

@@ -15,7 +15,6 @@
 import json
 import logging
 import os
-import random
 import re
 import sys
 from pathlib import Path
@@ -29,6 +28,7 @@ from camel.agents import ChatAgent
 from camel.benchmarks.base import BaseBenchmark
 from camel.messages import BaseMessage
 from camel.utils import download_github_subdirectory
+import secrets
 
 logger = logging.getLogger(__name__)
 
@@ -223,7 +223,7 @@ class APIBankBenchmark(BaseBenchmark):
         # Shuffle and subset data if necessary
         if randomize:
             randomized_items = list(datas.items())
-            random.shuffle(randomized_items)
+            secrets.SystemRandom().shuffle(randomized_items)
             datas = dict(randomized_items)
         if subset:
             datas = dict(list(datas.items())[:subset])

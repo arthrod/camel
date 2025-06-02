@@ -16,13 +16,13 @@ Gradio-based web UI to explore the Camel dataset.
 """
 
 import argparse
-import random
 from typing import Dict, List, Optional, Tuple
 
 import gradio as gr
 
 from apps.data_explorer.loader import Datasets, load_datasets
 from camel.logger import get_logger
+import secrets
 
 logger = get_logger(__name__)
 
@@ -248,9 +248,9 @@ def construct_ui(
         assistant_roles = dataset['assistant_roles']
         user_roles = dataset['user_roles']
         assistant_role = (
-            random.choice(assistant_roles) if len(assistant_roles) > 0 else ""
+            secrets.choice(assistant_roles) if len(assistant_roles) > 0 else ""
         )
-        user_role = random.choice(user_roles) if len(user_roles) > 0 else ""
+        user_role = secrets.choice(user_roles) if len(user_roles) > 0 else ""
         return (
             gr.update(value=assistant_role, choices=assistant_roles),
             gr.update(value=user_role, choices=user_roles),

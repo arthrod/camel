@@ -14,7 +14,6 @@
 
 import json
 import logging
-import random
 from pathlib import Path
 from typing import Any, Dict, Literal, Optional
 
@@ -25,6 +24,7 @@ from tree_sitter import Language, Parser
 from camel.agents import ChatAgent
 from camel.benchmarks.base import BaseBenchmark
 from camel.utils import download_github_subdirectory
+import secrets
 
 logger = logging.getLogger(__name__)
 
@@ -268,7 +268,7 @@ class APIBenchBenchmark(BaseBenchmark):
 
         # Shuffle and subset data if necessary
         if randomize:
-            random.shuffle(datas)
+            secrets.SystemRandom().shuffle(datas)
         if subset:
             datas = datas[:subset]
 

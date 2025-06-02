@@ -15,7 +15,6 @@
 import abc
 import asyncio
 import json
-import random
 from pathlib import Path
 from typing import Any, Dict, List, Union
 
@@ -25,6 +24,7 @@ from torch.utils.data import IterableDataset
 from camel.logger import get_logger
 
 from .models import DataPoint
+import secrets
 
 logger = get_logger(__name__)
 
@@ -54,7 +54,7 @@ class BaseGenerator(abc.ABC, IterableDataset):
                 to initialize the dataset from.
             **kwargs: Additional generator parameters.
         """
-        self._rng = random.Random(seed)
+        self._rng = secrets.SystemRandom().Random(seed)
         self.cache = Path(cache) if cache else None
 
         self._data: List[DataPoint] = []
