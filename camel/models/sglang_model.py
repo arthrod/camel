@@ -30,6 +30,7 @@ from camel.types import (
     ModelType,
 )
 from camel.utils import BaseTokenCounter, OpenAITokenCounter
+from security import safe_command
 
 
 class SGLangModel(BaseModelBackend):
@@ -353,7 +354,7 @@ def _execute_shell_command(command: str) -> subprocess.Popen:
     command = command.replace("\\\n", " ").replace("\\", " ")
     parts = command.split()
 
-    return subprocess.Popen(parts, text=True, stderr=subprocess.STDOUT)
+    return safe_command.run(subprocess.Popen, parts, text=True, stderr=subprocess.STDOUT)
 
 
 def _wait_for_server(base_url: str, timeout: Optional[int] = 30) -> None:

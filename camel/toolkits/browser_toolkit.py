@@ -36,6 +36,7 @@ from typing import (
 )
 
 from PIL import Image, ImageDraw, ImageFont
+from security import safe_command
 
 if TYPE_CHECKING:
     from camel.agents import ChatAgent
@@ -942,8 +943,7 @@ class BaseBrowser:
         except Exception:
             logger.info("Installing Chromium browser...")
             try:
-                subprocess.run(
-                    [
+                safe_command.run(subprocess.run, [
                         sys.executable,
                         "-m",
                         "playwright",
@@ -954,8 +954,7 @@ class BaseBrowser:
                     capture_output=True,
                 )
                 if platform.system().lower() == "linux":
-                    subprocess.run(
-                        [
+                    safe_command.run(subprocess.run, [
                             sys.executable,
                             "-m",
                             "playwright",
