@@ -20,6 +20,7 @@ import requests
 from camel.toolkits.base import BaseToolkit
 from camel.toolkits.function_tool import FunctionTool
 from camel.utils import api_keys_required, dependencies_required
+from security import safe_requests
 
 
 class ZapierToolkit(BaseToolkit):
@@ -58,7 +59,7 @@ class ZapierToolkit(BaseToolkit):
             'accept': 'application/json',
             'x-api-key': self.api_key,
         }
-        response = requests.get(
+        response = safe_requests.get(
             f"{self.base_url}exposed/",
             params={'api_key': self.api_key},
             headers=headers,
@@ -163,7 +164,7 @@ class ZapierToolkit(BaseToolkit):
                 'accept': 'application/json',
                 'x-api-key': self.api_key,
             }
-            response = requests.get(
+            response = safe_requests.get(
                 f"{self.base_url}execution-log/{execution_id}/",
                 params={'api_key': self.api_key},
                 headers=headers,

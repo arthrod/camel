@@ -24,6 +24,7 @@ from camel.logger import get_logger
 from camel.toolkits import FunctionTool
 from camel.toolkits.base import BaseToolkit
 from camel.utils import api_keys_required
+from security import safe_requests
 
 TWEET_TEXT_LIMIT = 280
 
@@ -297,7 +298,7 @@ def _get_user_info(username: Optional[str] = None) -> str:
         "user.fields": ",".join(user_fields),
     }
 
-    response = requests.get(url, auth=oauth, params=params)
+    response = safe_requests.get(url, auth=oauth, params=params)
 
     if response.status_code != HTTPStatus.OK:
         error_type = _handle_http_error(response)

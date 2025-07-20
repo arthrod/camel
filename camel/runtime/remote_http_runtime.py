@@ -26,6 +26,7 @@ from pydantic import BaseModel
 
 from camel.runtime import BaseRuntime
 from camel.toolkits.function_tool import FunctionTool
+from security import safe_requests
 
 logger = logging.getLogger(__name__)
 
@@ -153,7 +154,7 @@ class RemoteHttpRuntime(BaseRuntime):
             bool: Whether the API Server is running.
         """
         try:
-            _ = requests.get(f"http://{self.host}:{self.port}")
+            _ = safe_requests.get(f"http://{self.host}:{self.port}")
             return True
         except requests.exceptions.ConnectionError:
             return False

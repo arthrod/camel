@@ -15,11 +15,10 @@
 from typing import ClassVar, Dict, List, Optional, Union
 from urllib.parse import urlparse
 
-import requests
-
 from camel.logger import get_logger
 from camel.toolkits.base import BaseToolkit
 from camel.toolkits.function_tool import FunctionTool
+from security import safe_requests
 
 logger = get_logger(__name__)
 
@@ -170,7 +169,7 @@ class SearxNGToolkit(BaseToolkit):
 
         try:
             logger.debug(f"Sending search request with query: {query}")
-            response = requests.get(
+            response = safe_requests.get(
                 f"{self.searxng_host}/search",
                 params=params,  # type: ignore[arg-type]
                 headers={"User-Agent": "camel-ai/searxng-toolkit"},

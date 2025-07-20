@@ -22,6 +22,7 @@ import requests
 from camel.toolkits import FunctionTool
 from camel.toolkits.base import BaseToolkit
 from camel.utils import handle_http_error
+from security import safe_requests
 
 LINKEDIN_POST_LIMIT = 1300
 
@@ -166,7 +167,7 @@ class LinkedInToolkit(BaseToolkit):
             "X-Restli-Protocol-Version": "2.0.0",
         }
 
-        response = requests.get(
+        response = safe_requests.get(
             "https://api.linkedin.com/v2/userinfo",
             headers=headers,
         )

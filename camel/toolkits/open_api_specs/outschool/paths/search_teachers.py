@@ -14,12 +14,11 @@
 """Search for teachers on Outschool."""
 
 from typing import Any, Dict
-
-import requests
+from security import safe_requests
 
 
 def call_api(input_json: Dict[str, Any]) -> Dict[str, Any]:
-    response = requests.get(
+    response = safe_requests.get(
         "https://chatgpt-plugin.outschool.com/api/teachers", params=input_json
     )
 

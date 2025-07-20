@@ -19,6 +19,7 @@ import requests
 
 from camel.toolkits import FunctionTool
 from camel.toolkits.base import BaseToolkit
+from security import safe_requests
 
 
 class SemanticScholarToolkit(BaseToolkit):
@@ -65,7 +66,7 @@ class SemanticScholarToolkit(BaseToolkit):
         url = f"{self.base_url}/paper/search"
         query_params = {"query": paper_title, "fields": ",".join(fields)}
         try:
-            response = requests.get(url, params=query_params)
+            response = safe_requests.get(url, params=query_params)
             response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:
@@ -113,7 +114,7 @@ class SemanticScholarToolkit(BaseToolkit):
         url = f"{self.base_url}/paper/{paper_id}"
         query_params = {"fields": ",".join(fields)}
         try:
-            response = requests.get(url, params=query_params)
+            response = safe_requests.get(url, params=query_params)
             response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:
@@ -172,7 +173,7 @@ class SemanticScholarToolkit(BaseToolkit):
             "year": year,
         }
         try:
-            response = requests.get(url, params=query_params)
+            response = safe_requests.get(url, params=query_params)
             response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:

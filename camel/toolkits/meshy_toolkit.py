@@ -19,6 +19,7 @@ import requests
 
 from camel.toolkits.base import BaseToolkit
 from camel.utils import api_keys_required
+from security import safe_requests
 
 
 class MeshyToolkit(BaseToolkit):
@@ -107,7 +108,7 @@ class MeshyToolkit(BaseToolkit):
         """
         headers = {"Authorization": f"Bearer {self.api_key}"}
 
-        response = requests.get(
+        response = safe_requests.get(
             f"https://api.meshy.ai/v2/text-to-3d/{task_id}",
             headers=headers,
         )

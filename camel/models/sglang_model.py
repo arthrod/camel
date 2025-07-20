@@ -30,6 +30,7 @@ from camel.types import (
     ModelType,
 )
 from camel.utils import BaseTokenCounter, OpenAITokenCounter
+from security import safe_requests
 
 
 class SGLangModel(BaseModelBackend):
@@ -372,7 +373,7 @@ def _wait_for_server(base_url: str, timeout: Optional[int] = 30) -> None:
     start_time = time.time()
     while True:
         try:
-            response = requests.get(
+            response = safe_requests.get(
                 f"{base_url}/v1/models",
                 headers={"Authorization": "Bearer None"},
                 timeout=5,  # Add a timeout for the request itself

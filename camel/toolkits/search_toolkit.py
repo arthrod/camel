@@ -20,6 +20,7 @@ import requests
 from camel.toolkits.base import BaseToolkit
 from camel.toolkits.function_tool import FunctionTool
 from camel.utils import api_keys_required, dependencies_required
+from security import safe_requests
 
 
 class SearchToolkit(BaseToolkit):
@@ -339,8 +340,6 @@ class SearchToolkit(BaseToolkit):
             Dict[str, Any]: A dictionary representing a search result.
         """
 
-        import requests
-
         BRAVE_API_KEY = os.getenv("BRAVE_API_KEY")
 
         url = "https://api.search.brave.com/res/v1/web/search"
@@ -373,7 +372,7 @@ class SearchToolkit(BaseToolkit):
             "summary": summary,
         }
 
-        response = requests.get(url, headers=headers, params=params)
+        response = safe_requests.get(url, headers=headers, params=params)
         data = response.json()["web"]
         return data
 
@@ -441,7 +440,7 @@ class SearchToolkit(BaseToolkit):
         # Fetch the results given the URL
         try:
             # Make the get
-            result = requests.get(url)
+            result = safe_requests.get(url)
             data = result.json()
 
             # Get the result items
@@ -627,7 +626,7 @@ class SearchToolkit(BaseToolkit):
         }
 
         # Send the request
-        response = requests.get(url, params=params)
+        response = safe_requests.get(url, params=params)
         root = ET.fromstring(response.text)
 
         # Extracting step-by-step steps, including 'SBSStep' and 'SBSHintStep'
@@ -795,7 +794,7 @@ class SearchToolkit(BaseToolkit):
             }
             params = {"wd": query, "rn": str(max_results)}
 
-            response = requests.get(url, headers=headers, params=params)
+            response = safe_requests.get(url, headers=headers, params=params)
             response.encoding = "utf-8"
 
             soup = BeautifulSoup(response.text, "html.parser")
@@ -876,7 +875,7 @@ class SearchToolkit(BaseToolkit):
                 ),
             }
             # Add timeout to prevent hanging
-            response = requests.get(url, headers=headers, timeout=10)
+            response = safe_requests.get(url, headers=headers, timeout=10)
 
             # Check if the request was successful
             if response.status_code != 200:

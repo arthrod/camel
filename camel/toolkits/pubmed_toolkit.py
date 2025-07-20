@@ -18,6 +18,7 @@ import requests
 
 from camel.logger import get_logger
 from camel.toolkits import BaseToolkit, FunctionTool
+from security import safe_requests
 
 logger = get_logger(__name__)
 
@@ -63,7 +64,7 @@ class PubMedToolkit(BaseToolkit):
 
         for attempt in range(retries):
             try:
-                response = requests.get(
+                response = safe_requests.get(
                     url, params=request_params, timeout=self.timeout
                 )
                 response.raise_for_status()
@@ -253,7 +254,7 @@ class PubMedToolkit(BaseToolkit):
         }
 
         try:
-            response = requests.get(
+            response = safe_requests.get(
                 f"{self.BASE_URL}/efetch.fcgi", params=params
             )
             response.raise_for_status()

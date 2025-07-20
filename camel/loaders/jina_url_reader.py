@@ -17,6 +17,7 @@ from typing import Any, Optional
 from warnings import warn
 
 from camel.types.enums import JinaReturnFormat
+from security import safe_requests
 
 JINA_ENDPOINT = "https://r.jina.ai/"
 
@@ -87,11 +88,9 @@ class JinaURLReader:
             str: The content of the URL.
         """
 
-        import requests
-
         full_url = f"{JINA_ENDPOINT}{url}"
         try:
-            resp = requests.get(full_url, headers=self._headers)
+            resp = safe_requests.get(full_url, headers=self._headers)
             resp.raise_for_status()
         except Exception as e:
             raise ValueError(f"Failed to read content from {url}: {e}") from e

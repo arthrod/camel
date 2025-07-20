@@ -47,6 +47,7 @@ from pydantic import BaseModel
 from camel.types import TaskType
 
 from .constants import Constants
+from security import safe_requests
 
 F = TypeVar('F', bound=Callable[..., Any])
 
@@ -121,7 +122,7 @@ def download_tasks(task: TaskType, folder_path: str) -> None:
     zip_file_path = os.path.join(folder_path, "tasks.zip")
 
     # Download the zip file from the Google Drive link
-    response = requests.get(
+    response = safe_requests.get(
         "https://huggingface.co/datasets/camel-ai/"
         f"metadata/resolve/main/{task.value}_tasks.zip"
     )
@@ -898,7 +899,7 @@ def download_github_subdirectory(
         f"https://api.github.com/repos/{repo}/contents/{subdir}?ref={branch}"
     )
     headers = {"Accept": "application/vnd.github.v3+json"}
-    response = requests.get(api_url, headers=headers)
+    response = safe_requests.get(api_url, headers=headers)
     response.raise_for_status()
     files = response.json()
     os.makedirs(data_dir, exist_ok=True)
@@ -908,7 +909,7 @@ def download_github_subdirectory(
 
         if file["type"] == "file":
             file_url = file["download_url"]
-            file_response = requests.get(file_url)
+            file_response = safe_requests.get(file_url)
             with open(file_path, "wb") as f:
                 f.write(file_response.content)
         elif file["type"] == "dir":

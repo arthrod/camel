@@ -25,6 +25,7 @@ from camel.models import BaseModelBackend, ModelFactory
 from camel.toolkits import FunctionTool
 from camel.toolkits.base import BaseToolkit
 from camel.types import ModelPlatformType, ModelType
+from security import safe_requests
 
 logger = get_logger(__name__)
 
@@ -129,7 +130,7 @@ class ImageAnalysisToolkit(BaseToolkit):
         if parsed.scheme in ("http", "https"):
             logger.debug(f"Fetching image from URL: {image_path}")
             try:
-                response = requests.get(image_path, timeout=15)
+                response = safe_requests.get(image_path, timeout=15)
                 response.raise_for_status()
                 return Image.open(BytesIO(response.content))
             except requests.exceptions.RequestException as e:
